@@ -14,6 +14,7 @@ import {
   ShaderMaterial,
   SphereGeometry,
   WebGLRenderer,
+  Timer,
   WireframeGeometry,
   CanvasTexture,
 } from 'three';
@@ -42,13 +43,14 @@ function dotTexture() {
 }
 
 export function createOrbGL(canvas: HTMLCanvasElement): OrbGL | null {
+  const isSmall = window.matchMedia('(max-width: 899px)').matches;
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: !isSmall, powerPreference: 'high-performance' });
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 2));
   renderer.setClearColor(0x000000, 0);
 
   const scene = new Scene();
@@ -58,7 +60,7 @@ export function createOrbGL(canvas: HTMLCanvasElement): OrbGL | null {
   scene.add(group);
 
   // núcleo fresnel
-  const coreGeo = new SphereGeometry(1.05, 48, 48);
+  const coreGeo = new SphereGeometry(1.05, isSmall ? 28 : 40, isSmall ? 20 : 28);
   const coreMat = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -123,9 +125,9 @@ export function createOrbGL(canvas: HTMLCanvasElement): OrbGL | null {
   const pointer = { x: 0, y: 0 };
   let running = false;
   let visible = false;
-  let raf = 0;
   let t = 0;
-  let last = performance.now();
+  const timer = new Timer();
+  timer.connect(document);
 
   const resize = () => {
     const s = canvas.clientWidth || 300;
@@ -137,13 +139,13 @@ export function createOrbGL(canvas: HTMLCanvasElement): OrbGL | null {
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
 
-  const tick = (now: number) => {
-    raf = requestAnimationFrame(tick);
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
+  const tick = () => {
+    timer.update();
+    const dt = Math.min(timer.getDelta(), 0.05);
     t += dt;
-    pointer.x += (target.x - pointer.x) * 0.05;
-    pointer.y += (target.y - pointer.y) * 0.05;
+    const k = 1 - Math.exp(-dt * 3);
+    pointer.x += (target.x - pointer.x) * k;
+    pointer.y += (target.y - pointer.y) * k;
     coreMat.uniforms.uTime.value = t;
     ico.rotation.y = t * 0.15 + progress * 2.2;
     ico.rotation.x = progress * 0.8;
@@ -158,16 +160,17 @@ export function createOrbGL(canvas: HTMLCanvasElement): OrbGL | null {
   const start = () => {
     if (running || !visible || document.hidden) return;
     running = true;
-    last = performance.now();
-    raf = requestAnimationFrame(tick);
+    timer.reset();
+    renderer.setAnimationLoop(tick);
   };
   const stop = () => {
     running = false;
-    cancelAnimationFrame(raf);
+    renderer.setAnimationLoop(null);
   };
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    visible ? start() : stop();
+    if (visible) start();
+    else stop();
   });
   io.observe(canvas);
   const onVis = () => (document.hidden ? stop() : start());
@@ -189,6 +192,7 @@ export function createOrbGL(canvas: HTMLCanvasElement): OrbGL | null {
     },
     dispose() {
       stop();
+      timer.dispose();
       io.disconnect();
       ro.disconnect();
       document.removeEventListener('visibilitychange', onVis);

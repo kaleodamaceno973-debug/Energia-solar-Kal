@@ -4,17 +4,18 @@ import {
   BufferGeometry,
   Color,
   Line,
-  LineBasicMaterial,
   PerspectiveCamera,
   Points,
   Scene,
   ShaderMaterial,
+  Timer,
   WebGLRenderer,
 } from 'three';
 
 /**
  * Hero: campo de partículas de luz (energía solar subiendo) + líneas de energía
- * que ondulan. Reacciona a ratón/toque y al scroll. Se pausa fuera de pantalla.
+ * que ondulan. Todo el movimiento se calcula en la GPU (shaders): la CPU solo
+ * actualiza uniforms. Reacciona a ratón/toque y al scroll. Se pausa fuera de pantalla.
  */
 export interface HeroGL {
   setPointer(x: number, y: number): void;
@@ -40,7 +41,6 @@ const vertex = /* glsl */ `
     p.y = mod(p.y + uTime * aSpeed + aOffset, h) - h * 0.5;
     p.x += sin(uTime * 0.6 + aOffset * 3.0) * 0.18;
     p.z += cos(uTime * 0.4 + aOffset * 2.0) * 0.12;
-    // repulsión suave del puntero
     vec2 d = p.xy - uMouse * vec2(7.0, 4.0);
     float f = smoothstep(2.6, 0.0, length(d));
     p.xy += normalize(d + 0.0001) * f * 0.9;
@@ -65,6 +65,28 @@ const fragment = /* glsl */ `
   }
 `;
 
+// Línea de energía: la ondulación se calcula en el vertex shader (antes en CPU cada frame).
+const lineVertex = /* glsl */ `
+  uniform float uTime;
+  uniform float uAmp;
+  uniform float uFreq;
+  uniform float uPhase;
+  uniform float uSpeed;
+  uniform float uBaseY;
+  uniform float uMouseY;
+  attribute float aT;
+  void main() {
+    float x = (aT - 0.5) * 22.0;
+    float y = uBaseY + sin(x * uFreq + uTime * uSpeed + uPhase) * uAmp * (0.6 + 0.4 * sin(uTime * 0.7 + aT * 4.0)) + uMouseY * 0.4;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(x, y, -1.5, 1.0);
+  }
+`;
+const lineFragment = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  void main() { gl_FragColor = vec4(uColor, uOpacity); }
+`;
+
 export function createHeroGL(canvas: HTMLCanvasElement): HeroGL | null {
   let renderer: WebGLRenderer;
   try {
@@ -74,7 +96,8 @@ export function createHeroGL(canvas: HTMLCanvasElement): HeroGL | null {
   }
   const isSmall = window.matchMedia('(max-width: 899px)').matches;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(isSmall ? Math.min(dpr, 1.5) : dpr);
+  // menos píxeles que rellenar en móvil: las partículas son aditivas (overdraw)
+  renderer.setPixelRatio(isSmall ? Math.min(dpr, 1.25) : Math.min(dpr, 1.75));
   renderer.setClearColor(0x000000, 0);
 
   const scene = new Scene();
@@ -82,7 +105,7 @@ export function createHeroGL(canvas: HTMLCanvasElement): HeroGL | null {
   camera.position.set(0, 0, 9);
 
   // ---------- partículas ----------
-  const count = isSmall ? 520 : 1300;
+  const count = isSmall ? 340 : 1000;
   const pos = new Float32Array(count * 3);
   const scale = new Float32Array(count);
   const speed = new Float32Array(count);
@@ -119,28 +142,50 @@ export function createHeroGL(canvas: HTMLCanvasElement): HeroGL | null {
     uniforms,
     transparent: true,
     depthWrite: false,
+    depthTest: false,
     blending: AdditiveBlending,
   });
   const points = new Points(geo, mat);
+  points.frustumCulled = false; // posiciones animadas en el shader
   scene.add(points);
 
-  // ---------- líneas de energía ----------
-  const SEG = isSmall ? 90 : 160;
-  const lines: { line: Line; arr: Float32Array; amp: number; freq: number; phase: number; y: number; speed: number }[] = [];
+  // ---------- líneas de energía (geometría estática, animación en GPU) ----------
+  const SEG = isSmall ? 72 : 140;
+  const tArr = new Float32Array(SEG);
+  for (let i = 0; i < SEG; i++) tArr[i] = i / (SEG - 1);
+  const lineGeo = new BufferGeometry();
+  lineGeo.setAttribute('position', new BufferAttribute(new Float32Array(SEG * 3), 3));
+  lineGeo.setAttribute('aT', new BufferAttribute(tArr, 1));
   const lineDefs = [
     { c: '#ffd966', o: 0.55, amp: 0.55, freq: 0.55, y: -2.6, speed: 0.8 },
     { c: '#8fdc9f', o: 0.35, amp: 0.4, freq: 0.8, y: -2.9, speed: -0.6 },
     { c: '#ffffff', o: 0.18, amp: 0.7, freq: 0.35, y: -2.2, speed: 0.5 },
   ];
-  for (const d of lineDefs) {
-    const arr = new Float32Array(SEG * 3);
-    const g = new BufferGeometry();
-    g.setAttribute('position', new BufferAttribute(arr, 3));
-    const m = new LineBasicMaterial({ color: d.c, transparent: true, opacity: d.o, blending: AdditiveBlending, depthWrite: false });
-    const line = new Line(g, m);
+  const lineMats = lineDefs.map((d) => {
+    const m = new ShaderMaterial({
+      vertexShader: lineVertex,
+      fragmentShader: lineFragment,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      blending: AdditiveBlending,
+      uniforms: {
+        uTime: uniforms.uTime, // compartido: una sola escritura por frame
+        uAmp: { value: d.amp },
+        uFreq: { value: d.freq },
+        uPhase: { value: Math.random() * 6 },
+        uSpeed: { value: d.speed },
+        uBaseY: { value: d.y },
+        uMouseY: { value: 0 },
+        uColor: { value: new Color(d.c) },
+        uOpacity: { value: d.o },
+      },
+    });
+    const line = new Line(lineGeo, m);
+    line.frustumCulled = false;
     scene.add(line);
-    lines.push({ line, arr, amp: d.amp, freq: d.freq, phase: Math.random() * 6, y: d.y, speed: d.speed });
-  }
+    return m;
+  });
 
   // ---------- estado ----------
   const target = { x: 0, y: 0 };
@@ -148,9 +193,8 @@ export function createHeroGL(canvas: HTMLCanvasElement): HeroGL | null {
   let scrollP = 0;
   let running = false;
   let visible = true;
-  let raf = 0;
-  let last = performance.now();
-  let elapsed = 0;
+  const timer = new Timer();
+  timer.connect(document);
 
   const resize = () => {
     const w = canvas.clientWidth || window.innerWidth;
@@ -163,48 +207,39 @@ export function createHeroGL(canvas: HTMLCanvasElement): HeroGL | null {
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
 
-  const tick = (now: number) => {
-    raf = requestAnimationFrame(tick);
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    elapsed += dt;
-    mouse.x += (target.x - mouse.x) * 0.06;
-    mouse.y += (target.y - mouse.y) * 0.06;
-    uniforms.uTime.value = elapsed;
-    uniforms.uMouse.value = [mouse.x, mouse.y];
+  const animate = () => {
+    timer.update();
+    const dt = Math.min(timer.getDelta(), 0.05);
+    uniforms.uTime.value += dt;
+    // suavizado independiente del frame rate
+    const k = 1 - Math.exp(-dt * 3.6);
+    mouse.x += (target.x - mouse.x) * k;
+    mouse.y += (target.y - mouse.y) * k;
+    uniforms.uMouse.value[0] = mouse.x;
+    uniforms.uMouse.value[1] = mouse.y;
     uniforms.uScroll.value = scrollP;
+    for (const m of lineMats) m.uniforms.uMouseY.value = mouse.y;
     camera.position.x = mouse.x * 0.6;
     camera.position.y = mouse.y * 0.35 - scrollP * 1.2;
     camera.lookAt(0, -scrollP * 1.2, 0);
-    for (const l of lines) {
-      const a = l.arr;
-      for (let i = 0; i < SEG; i++) {
-        const t = i / (SEG - 1);
-        const x = (t - 0.5) * 22;
-        const y = l.y + Math.sin(x * l.freq + elapsed * l.speed + l.phase) * l.amp * (0.6 + 0.4 * Math.sin(elapsed * 0.7 + t * 4)) + mouse.y * 0.4;
-        a[i * 3] = x;
-        a[i * 3 + 1] = y;
-        a[i * 3 + 2] = -1.5;
-      }
-      (l.line.geometry.getAttribute('position') as BufferAttribute).needsUpdate = true;
-    }
     renderer.render(scene, camera);
   };
 
   const start = () => {
     if (running || !visible || document.hidden) return;
     running = true;
-    last = performance.now();
-    raf = requestAnimationFrame(tick);
+    timer.reset();
+    renderer.setAnimationLoop(animate);
   };
   const stop = () => {
     running = false;
-    cancelAnimationFrame(raf);
+    renderer.setAnimationLoop(null);
   };
 
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    visible ? start() : stop();
+    if (visible) start();
+    else stop();
   });
   io.observe(canvas);
   const onVis = () => (document.hidden ? stop() : start());
@@ -231,14 +266,13 @@ export function createHeroGL(canvas: HTMLCanvasElement): HeroGL | null {
       stop();
       io.disconnect();
       ro.disconnect();
+      timer.dispose();
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('webglcontextlost', onLost);
       geo.dispose();
       mat.dispose();
-      lines.forEach((l) => {
-        l.line.geometry.dispose();
-        (l.line.material as LineBasicMaterial).dispose();
-      });
+      lineGeo.dispose();
+      lineMats.forEach((m) => m.dispose());
       renderer.dispose();
     },
   };
