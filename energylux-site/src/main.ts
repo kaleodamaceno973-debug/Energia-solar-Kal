@@ -506,6 +506,8 @@ function initStack() {
 /* ------------------------------------------------------------------ */
 function initDiscover() {
   const sec = $('#descubre')!;
+  const wa = $('#waBtn');
+  ScrollTrigger.create({ trigger: sec, start: 'top 60%', end: () => `+=${window.innerHeight * 4.6}`, invalidateOnRefresh: true, onToggle: (s) => wa?.classList.toggle('is-off', s.isActive) });
   const bill = $('.bill')!;
   const pctEl = $('.bill__pct')!;
   const ticks = $$('.d-progress i');
@@ -573,12 +575,25 @@ function initProcess() {
 }
 
 /* ------------------------------------------------------------------ */
+/* WhatsApp: aparece tras empezar a hacer scroll (no tapa los CTA del hero) */
+/* ------------------------------------------------------------------ */
+function initWhatsApp() {
+  const wa = $('#waBtn');
+  if (!wa) return;
+  const hero = $('.hero')!;
+  const check = (y: number) => wa.classList.toggle('is-early', y < hero.offsetHeight * 0.35);
+  check(window.scrollY);
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => check(s.scroll()), onRefresh: (s) => check(s.scroll()) });
+}
+
+/* ------------------------------------------------------------------ */
 /* Arranque                                                            */
 /* ------------------------------------------------------------------ */
 async function init() {
   await document.fonts.ready.catch(() => undefined);
   const mm = gsap.matchMedia();
 
+  initWhatsApp();
   if (reduce) {
     staticDiscover();
     $$('.step').forEach((s) => s.classList.add('is-active'));

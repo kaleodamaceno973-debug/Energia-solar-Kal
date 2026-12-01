@@ -652,6 +652,28 @@ p.d-step { display: block; }
 .footer__top { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font: 600 .74rem/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; }
 @media (min-width: 900px) { .footer__inner { grid-template-columns: 1.5fr 1fr 1fr; } }
 
+
+/* =========================================================
+   WHATSAPP
+   ========================================================= */
+.wa {
+  position: fixed; z-index: 75; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; height: 58px; min-width: 58px; padding: 0 17px; gap: 10px;
+  border-radius: 999px; color: #fff; background: #25d366;
+  box-shadow: 0 14px 34px -10px rgba(37, 211, 102, .7), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .5s var(--ease), opacity .4s, visibility .4s, box-shadow .4s;
+  -webkit-tap-highlight-color: transparent;
+}
+.wa .ico { width: 26px; height: 26px; stroke-width: 1.6; position: relative; }
+.wa__label { position: relative; max-width: 0; overflow: hidden; white-space: nowrap; font: 700 .8rem/1 var(--f-display); letter-spacing: .02em; transition: max-width .6s var(--ease); }
+.wa__pulse { position: absolute; inset: 0; border-radius: inherit; background: #25d366; animation: wa-pulse 2.4s var(--ease) infinite; z-index: -1; }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
+@media (hover: hover) { .wa:hover .wa__label { max-width: 220px; } .wa:hover { box-shadow: 0 18px 40px -10px rgba(37, 211, 102, .9); } }
+.wa:active { transform: scale(.94); }
+.wa.is-off, .wa.is-early, html.is-loading .wa, html.menu-open .wa { opacity: 0; visibility: hidden; transform: translateY(20px) scale(.8); }
+.inline-link { color: var(--leaf-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(143, 220, 159, .5); }
+@media (hover: hover) { .inline-link:hover { color: var(--sun); } }
+
 /* =========================================================
    REDUCED MOTION
    ========================================================= */
