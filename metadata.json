@@ -1,0 +1,6 @@
+{
+  "name": "SOLAREZ ENERGY S.L",
+  "description": "Energía solar fotovoltaica en Jaén. Proyectos, instalación, legalización y mantenimiento a medida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
