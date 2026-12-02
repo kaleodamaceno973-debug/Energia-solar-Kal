@@ -44,13 +44,16 @@ export function likeToRegex(pattern: string) {
   return new RegExp(`^${re}$`, "is");
 }
 
+/** Minúsculas y sin tildes: "bateria" encuentra "Batería". */
+const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 export function nameHasWords(name: string, q: string) {
-  const n = name.toLowerCase();
+  const n = fold(name);
   return q
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 6)
-    .every((w) => n.includes(w.toLowerCase()));
+    .every((w) => n.includes(fold(w)));
 }
 
 export function categoryOf(p: Product) {
