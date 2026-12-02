@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   El Tejado Solar · tokens
+   La web recorre un día: noche azul (arriba) → amanecer → mediodía.
+   Colores sacados del logotipo: sol ámbar, panel azul, hoja verde.
+------------------------------------------------------------------- */
+@theme {
+  --color-noche: #071634;
+  --color-marino: #0b1e46;
+  --color-marino-2: #132b5e;
+  --color-panel: #1e56c8;
+  --color-panel-claro: #4f86ee;
+  --color-sol: #f7a600;
+  --color-sol-claro: #ffd23f;
+  --color-brasa: #f2711c;
+  --color-hoja: #3fa535;
+  --color-hoja-claro: #7bd36a;
+  /* Verde de la marca oscurecido para texto sobre fondos claros (contraste AA ≥ 4.5:1) */
+  --color-hoja-texto: #2a7a22;
+  --color-dia: #eef4fc;
+  --color-papel: #f8fbff;
+  --color-tinta: #0d1b33;
+  --color-tinta-2: #3c4b66;
+  --color-linea: #d5deeb;
+
+  --font-display: var(--font-bricolage), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: clamp(2.75rem, 1.4rem + 6.2vw, 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-title: clamp(2rem, 1.3rem + 3vw, 4rem);
+  --text-title--line-height: 1;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sun: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--color-noche);
+  }
+  body {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-sol-claro);
+    color: var(--color-noche);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sol);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    max-width: 100%;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  /* iOS no hace zoom si la fuente del campo es >= 16px */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 650;
+    line-height: 1.1;
+    transition:
+      transform 0.35s var(--ease-out-expo),
+      background-color 0.25s,
+      color 0.25s,
+      box-shadow 0.35s var(--ease-out-expo);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-sol {
+    background: var(--color-sol);
+    color: var(--color-noche);
+    box-shadow: 0 10px 30px -10px rgb(247 166 0 / 0.7);
+  }
+  .btn-sol:hover {
+    background: var(--color-sol-claro);
+    box-shadow: 0 16px 40px -12px rgb(255 210 63 / 0.85);
+  }
+  .btn-ghost-light {
+    color: white;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.4);
+  }
+  .btn-ghost-light:hover {
+    box-shadow: inset 0 0 0 1.5px white;
+    background: rgb(255 255 255 / 0.08);
+  }
+  .btn-tinta {
+    background: var(--color-marino);
+    color: white;
+  }
+  .btn-tinta:hover {
+    background: var(--color-panel);
+  }
+  .btn-outline {
+    color: var(--color-tinta);
+    box-shadow: inset 0 0 0 1.5px var(--color-linea);
+  }
+  .btn-outline:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-tinta);
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.875rem;
+    border: 1.5px solid var(--color-linea);
+    background: white;
+    padding: 0.7rem 1rem;
+    color: var(--color-tinta);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-panel);
+    box-shadow: 0 0 0 4px rgb(30 86 200 / 0.15);
+  }
+  .field[aria-invalid="true"] {
+    border-color: #d22c2c;
+  }
+  .label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: 0.375rem;
+  }
+  .field-error {
+    color: #b42121;
+    font-size: 0.875rem;
+    margin-top: 0.375rem;
+  }
+  /* Rejilla de células de panel solar: textura de marca */
+  .cells {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .prose-product p {
+    margin-block: 0.6em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer components {
+  .legal h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .legal p,
+  .legal ul {
+    margin-block: 0.75em;
+  }
+  .legal ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .legal a {
+    color: var(--color-panel);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .legal th,
+  .legal td {
+    text-align: left;
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid var(--color-linea);
+    vertical-align: top;
+  }
+}
+
+/* Entrada del titular del hero en CSS: se pinta sin esperar al JavaScript (LCP). */
+@keyframes hero-rise {
+  from {
+    opacity: 0.01;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-title {
+  animation: hero-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
