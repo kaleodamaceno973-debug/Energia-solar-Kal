@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Repsol Particulares · Luz, gas, solar y movilidad (propuesta)</title>
+    <meta name="description" content="Propuesta de diseño no oficial. Tarifas de luz y gas, Tarifa Solar y Tarifa Vehículo Eléctrico de Repsol para particulares." />
+    <meta name="theme-color" content="#03162a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Repsol Particulares · Propuesta de diseño" />
+    <meta property="og:description" content="Luz, gas, solar y movilidad eléctrica para tu hogar." />
+    <meta property="og:image" content="/img/hero-1600.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/img/hero-1600.webp" imagesrcset="/img/hero-800.webp 800w, /img/hero-1600.webp 1600w, /img/hero-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" />
+    <script>
+      document.documentElement.classList.add('js', 'is-loading');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    </script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-sun" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffd76a" /><stop offset="1" stop-color="#ff7a3c" />
+        </linearGradient>
+      </defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5" /></symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V10l6 4v-4l6 4V4h4v17" /></symbol>
+      <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h5" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5M13 16V8M18 16V7" /></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6" /><path d="M15.5 9.6a6 6 0 1 1-5.9 5.9" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3" /></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></symbol>
+      <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16 3c.4 2.6 2 4.2 4.5 4.4v3.3A8 8 0 0 1 16 9.3V15a6 6 0 1 1-6-6v3.3A2.8 2.8 0 1 0 12.8 15V3z" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" /><path d="M8.6 7.3c.3-.5.6-.5.9-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6 0l.7-.5c.2-.1.4-.1.6 0l1.9.8c.5.2.5.4.5.6v.6c0 .3 0 .6-.6.9-.6.4-1.5.6-2.6.3-1.7-.5-3.2-1.5-4.4-2.8-1.2-1.3-2-2.8-2.3-4.3-.2-.9 0-1.6.4-2.3z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-mark" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="url(#g-sun)" stroke-width="2.5" />
+        <circle cx="24" cy="24" r="15.5" fill="#ff4655" />
+        <circle cx="24" cy="24" r="7" fill="url(#g-sun)" stroke="none" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <!-- ============ LOADER / INTRO CINEMATOGRÁFICA ============ -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__glow"></div>
+      <div class="loader__inner">
+        <svg class="loader__mark" viewBox="0 0 120 120">
+          <circle class="l-ring" cx="60" cy="60" r="52" pathLength="1" />
+          <circle class="l-core" cx="60" cy="60" r="38" />
+          <path class="l-bolt" d="M66 26 41 66h19l-5 28 26-40H62z" />
+        </svg>
+        <div class="loader__word"><span class="lw-a">REP</span><span class="lw-b">SOL</span></div>
+        <div class="loader__meta">
+          <span>Particulares</span>
+          <span class="loader__count"><b id="loaderCount">0</b>%</span>
+        </div>
+        <div class="loader__bar"><i></i></div>
+      </div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+    <div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <a href="#inicio" class="logo" aria-label="Repsol, ir al inicio">
+        <svg class="logo__mark" aria-hidden="true"><use href="#i-mark" /></svg>
+        <span class="logo__word">Rep<b>sol</b></span>
+      </a>
+      <a class="btn btn--pill btn--light header__cta" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener">
+        <span>Ver tarifas</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
+      </a>
+    </header>
+
+    <!-- ============ MENU ============ -->
+    <nav class="menu" id="menu" aria-label="Menú principal" aria-hidden="true" inert>
+      <div class="menu__panel">
+        <ol class="menu__list">
+          <li><a href="#inicio"><span class="menu__num">01</span><span class="menu__label">Inicio</span></a></li>
+          <li><a href="#servicios"><span class="menu__num">02</span><span class="menu__label">Tarifas</span></a></li>
+          <li><a href="#descubre"><span class="menu__num">03</span><span class="menu__label">Ahorra en tu factura</span></a></li>
+          <li><a href="#como-trabajamos"><span class="menu__num">04</span><span class="menu__label">Cómo trabajamos</span></a></li>
+          <li><a href="#unete"><span class="menu__num">05</span><span class="menu__label">Precios</span></a></li>
+          <li><a href="#contacto"><span class="menu__num">06</span><span class="menu__label">Contacto</span></a></li>
+        </ol>
+        <div class="menu__info">
+          <p class="eyebrow">Contrata online</p>
+          <p>Precios orientativos sin impuestos.</p>
+          <p><a href="https://www.repsol.es/particulares/" target="_blank" rel="noopener">repsol.es/particulares</a></p>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" class="page">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="inicio">
+        <div class="hero__media">
+          <div class="hero__mouse">
+            <img class="hero__img" src="/img/hero-1600.webp" srcset="/img/hero-800.webp 800w, /img/hero-1600.webp 1600w, /img/hero-2400.webp 2400w" sizes="100vw" alt="Placas solares sobre una cubierta al atardecer" width="2400" height="1600" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__rays" aria-hidden="true"></div>
+        <canvas class="hero__gl" id="heroGL" aria-hidden="true"></canvas>
+
+        <div class="hero__inner">
+          <p class="hero__kicker eyebrow" data-hero="kicker">Energía para<br />tu hogar</p>
+
+          <div class="hero__brand" aria-hidden="true">
+            <span class="hb hb--a">REP</span><span class="hb hb--b">SOL</span>
+          </div>
+
+          <div class="hero__bottom">
+            <div class="hero__content">
+              <h1 class="hero__title" data-hero="title">Luz, gas, solar y movilidad en un solo lugar.</h1>
+              <p class="hero__lead" data-hero="lead">Tarifas de precio fijo sin horarios, compensación de excedentes solares y una tarifa pensada para cargar tu coche eléctrico.</p>
+              <div class="hero__ctas" data-hero="ctas">
+                <a class="btn btn--sun magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver tarifas</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                <a class="btn btn--ghost" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Contrata online</span></a>
+              </div>
+            </div>
+
+            <ul class="hero__stats" data-hero="stats">
+              <li><b>0,1399</b><span>€/kWh luz<br />Sin Horarios</span></li>
+              <li><b>0,0809</b><span>€/kWh valle<br />coche eléctrico</span></li>
+              <li><b>0,0799</b><span>€/kWh gas<br />desde</span></li>
+            </ul>
+          </div>
+
+          <a href="#servicios" class="hero__scroll" data-hero="scroll" aria-label="Descubre nuestros servicios">
+            <span class="hero__scroll-ring"><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            <span>Descubre<br />más</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <section class="marquee" aria-label="Ventajas">
+        <div class="marquee__band marquee__band--sun" data-marquee="1">
+          <div class="marquee__track">
+            <span>Precio fijo</span><i>✦</i><span>Sin horarios</span><i>✦</i><span>Contratación online</span><i>✦</i><span>Sin cortes en el cambio</span><i>✦</i>
+          </div>
+        </div>
+        <div class="marquee__band marquee__band--green" data-marquee="-1" aria-hidden="true">
+          <div class="marquee__track">
+            <span>Luz</span><i>☀</i><span>Gas</span><i>☀</i><span>Tarifa Solar</span><i>☀</i><span>Vehículo eléctrico</span><i>☀</i><span>Sin Horarios</span><i>☀</i><span>Tranquilísima</span><i>☀</i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVICIOS (impacto) ============ -->
+      <section class="impact" id="servicios">
+        <div class="impact__glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="impact__grid">
+            <header class="impact__head">
+              <p class="eyebrow eyebrow--center"><svg class="ico" aria-hidden="true"><use href="#i-bolt" /></svg> Tarifas</p>
+              <h2 class="h2 split">La tarifa que encaja con <em>tu forma de consumir.</em></h2>
+              <a class="btn btn--outline magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Contrata online</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </header>
+
+            <div class="orb" aria-hidden="true">
+              <div class="orb__halo"></div>
+              <canvas class="orb__gl" id="orbGL"></canvas>
+              <span class="orb__core"><svg class="ico"><use href="#i-bolt" /></svg></span>
+            </div>
+
+            <div class="cards-wrap">
+              <div class="cards" id="cards" tabindex="0" aria-label="Servicios principales">
+                <article class="card" data-tilt>
+                  <div class="card__media"><img src="/img/hogares-800.webp" srcset="/img/hogares-800.webp 800w, /img/hogares-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 80vw" alt="Vivienda moderna iluminada al anochecer" width="800" height="600" loading="lazy" decoding="async" /></div>
+                  <div class="card__body">
+                    <h3 class="card__title"><span class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-home" /></svg></span>Tarifa Sin Horarios</h3>
+                    <p class="card__text">0,1399 €/kWh. El mismo precio de la luz a cualquier hora del día: pon la lavadora cuando quieras.</p>
+                    <a class="card__link" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver la tarifa</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </article>
+                <article class="card" data-tilt>
+                  <div class="card__media"><img src="/img/negocios-800.webp" srcset="/img/negocios-800.webp 800w, /img/negocios-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 80vw" alt="Edificio iluminado al anochecer" width="800" height="600" loading="lazy" decoding="async" /></div>
+                  <div class="card__body">
+                    <h3 class="card__title"><span class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg></span>Tarifa Tranquilísima</h3>
+                    <p class="card__text">0,1599 €/kWh. Precio fijo para olvidarte de las subidas del mercado.</p>
+                    <a class="card__link" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver la tarifa</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </article>
+                <article class="card" data-tilt>
+                  <div class="card__media"><img src="/img/solar-800.webp" srcset="/img/solar-800.webp 800w, /img/solar-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 80vw" alt="Instalador colocando un panel solar en un tejado" width="800" height="600" loading="lazy" decoding="async" /></div>
+                  <div class="card__body">
+                    <h3 class="card__title"><span class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-sun" /></svg></span>Tarifa Solar</h3>
+                    <p class="card__text">0,1499 €/kWh consumido de la red y 0,10 €/kWh compensados por tus excedentes.</p>
+                    <a class="card__link" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver la tarifa</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </article>
+                <article class="card" data-tilt>
+                  <div class="card__media"><img src="/img/cargador-800.webp" srcset="/img/cargador-800.webp 800w, /img/cargador-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 80vw" alt="Cargador conectado a un vehículo eléctrico" width="800" height="600" loading="lazy" decoding="async" /></div>
+                  <div class="card__body">
+                    <h3 class="card__title"><span class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-plug" /></svg></span>Tarifa Vehículo Eléctrico</h3>
+                    <p class="card__text">Carga de noche a 0,0809 €/kWh (valle). Punta: 0,2199 €/kWh.</p>
+                    <a class="card__link" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver la tarifa</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </article>
+              </div>
+              <div class="cards-nav" aria-hidden="true">
+                <button class="cards-nav__btn" data-dir="-1" type="button" tabindex="-1"><svg class="ico flip"><use href="#i-arrow" /></svg></button>
+                <div class="cards-nav__dots"><i></i><i></i><i></i><i></i></div>
+                <button class="cards-nav__btn" data-dir="1" type="button" tabindex="-1"><svg class="ico"><use href="#i-arrow" /></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <ul class="stats">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-home" /></svg><b>0,1399 €</b><span>kWh luz · Tarifa Sin Horarios</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><b>0,1599 €</b><span>kWh luz · Tarifa Tranquilísima</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-plug" /></svg><b>0,0809 €</b><span>kWh valle · Tarifa Vehículo Eléctrico</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-sun" /></svg><b>0,10 €</b><span>kWh por excedentes · Tarifa Solar</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ STACK: PPA / HUERTO / OTROS ============ -->
+      <section class="stack" aria-label="Más servicios">
+        <article class="panel" id="ppa">
+          <div class="panel__inner">
+            <div class="panel__media"><img src="/img/ppa-1600.webp" srcset="/img/ppa-800.webp 800w, /img/ppa-1600.webp 1600w" sizes="100vw" alt="Planta solar bajo un cielo azul" width="1600" height="1067" loading="lazy" decoding="async" /></div>
+            <div class="panel__shade"></div>
+            <div class="container panel__content">
+              <div class="panel__text">
+                <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-home" /></svg> Gas</p>
+                <h2 class="h2 split">Gas para tu casa a <em>precio fijo</em></h2>
+                <p class="panel__lead">Calefacción, agua caliente y cocina con una tarifa de gas sencilla. Contrátala junto a tu luz y gestiona todo en un mismo lugar.</p>
+                <a class="btn btn--sun magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver tarifas</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+              <div class="panel__figures">
+                <p><b>0,0799 €</b><span>kWh, desde (sin impuestos)</span></p>
+                <p><b>Luz + gas</b><span>en un mismo lugar</span></p>
+              </div>
+            </div>
+            <span class="panel__index" aria-hidden="true">01</span>
+          </div>
+        </article>
+
+        <article class="panel" id="huerto">
+          <div class="panel__inner">
+            <div class="panel__media"><img src="/img/huerto-1600.webp" srcset="/img/huerto-800.webp 800w, /img/huerto-1600.webp 1600w" sizes="100vw" alt="Vista aérea de un huerto solar sobre terreno verde" width="1600" height="1067" loading="lazy" decoding="async" /></div>
+            <div class="panel__shade"></div>
+            <div class="container panel__content">
+              <div class="panel__text">
+                <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sun" /></svg> Tarifa Solar</p>
+                <h2 class="h2 split">Saca partido a <em>tus placas solares</em></h2>
+                <p class="panel__lead">Si tienes autoconsumo, la Tarifa Solar te da un precio fijo para la energía que consumes de la red y compensa en tu factura la energía que te sobra.</p>
+                <a class="btn btn--sun magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Contrata online</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+              <div class="panel__figures">
+                <p><b>0,1499 €</b><span>kWh consumido de la red</span></p>
+                <p><b>0,10 €</b><span>kWh de excedentes compensados</span></p>
+              </div>
+            </div>
+            <span class="panel__index" aria-hidden="true">02</span>
+          </div>
+        </article>
+
+        <article class="panel panel--list" id="otros">
+          <div class="panel__inner">
+            <div class="panel__media"><img src="/img/instalacion-1600.webp" srcset="/img/instalacion-800.webp 800w, /img/instalacion-1600.webp 1600w" sizes="100vw" alt="Técnicos conectando una instalación eléctrica" width="1600" height="1067" loading="lazy" decoding="async" /></div>
+            <div class="panel__shade panel__shade--strong"></div>
+            <div class="container panel__content">
+              <div class="panel__text">
+                <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-bolt" /></svg> Todo para tu hogar</p>
+                <h2 class="h2 split">Todas las tarifas, <em>de un vistazo</em></h2>
+                <a class="btn btn--sun magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver tarifas</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+              <ul class="chips">
+                <li>Tarifa Sin Horarios · 0,1399 €/kWh</li>
+                <li>Tarifa Tranquilísima · 0,1599 €/kWh</li>
+                <li>Tarifa Te Da Más · 0,169 €/kWh</li>
+                <li>Tarifa Solar · 0,1499 €/kWh</li>
+                <li>Excedentes solares · 0,10 €/kWh</li>
+                <li>Vehículo Eléctrico punta · 0,2199 €/kWh</li>
+                <li>Vehículo Eléctrico valle · 0,0809 €/kWh</li>
+                <li>Gas · desde 0,0799 €/kWh</li>
+              </ul>
+            </div>
+            <span class="panel__index" aria-hidden="true">03</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ DESCUBRE (scroll reveal) ============ -->
+      <section class="discover" id="descubre" aria-label="Ahorra en tu factura">
+        <div class="discover__pin">
+          <div class="d-layer d-before"><img src="/img/antes-tone-1600.webp" srcset="/img/antes-tone-800.webp 800w, /img/antes-tone-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async" /></div>
+          <div class="d-layer d-after"><div class="d-after__in"><img src="/img/despues-tone-1600.webp" srcset="/img/despues-tone-800.webp 800w, /img/despues-tone-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async" /></div></div>
+          <div class="d-shade" aria-hidden="true"></div>
+          <div class="d-sun" aria-hidden="true"></div>
+
+          <div class="d-texts">
+            <div class="d-step d-step--1">
+              <p class="eyebrow">Ahorra en tu factura</p>
+              <h2 class="d-big">¿Estás pagando de más por tu luz sin saberlo?</h2>
+            </div>
+            <p class="d-step d-step--2 d-mid">La mayoría de empresas y hogares tienen tarifas mal optimizadas o directamente caras.</p>
+            <p class="d-step d-step--3 d-mid">Elige un precio fijo que encaje <em>con tu consumo.</em></p>
+            <div class="d-step d-step--4">
+              <p class="d-final">Elige tu tarifa <b>ideal</b></p>
+              <a class="btn btn--sun" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Compara las tarifas</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </div>
+
+          <div class="bill" aria-hidden="true">
+            <div class="bill__head">
+              <span class="bill__icon"><svg class="ico"><use href="#i-bolt" /></svg></span>
+              <span>Tu factura de luz</span>
+              <span class="bill__status"><i></i><em class="s-bad">Tarifa cara</em><em class="s-good">Tarifa ajustada</em></span>
+            </div>
+            <div class="bill__bars">
+              <i style="--h:.92"></i><i style="--h:.78"></i><i style="--h:1"></i><i style="--h:.85"></i><i style="--h:.95"></i><i style="--h:.88"></i>
+            </div>
+            <div class="bill__row"><span>Ajuste</span><b><span class="bill__pct">0</span>%</b></div>
+            <div class="bill__meter"><i></i></div>
+          </div>
+
+          <div class="d-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <!-- ============ AHORRA (detalle) ============ -->
+      <section class="savings" id="ahorra">
+        <div class="container savings__grid">
+          <figure class="savings__media reveal-img">
+            <img src="/img/factura-800.webp" srcset="/img/factura-800.webp 800w, /img/factura-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" alt="Revisión de facturas con calculadora" width="800" height="533" loading="lazy" decoding="async" />
+            <figcaption class="savings__badge"><svg class="ico" aria-hidden="true"><use href="#i-search" /></svg>Precios claros, sin letra pequeña.</figcaption>
+          </figure>
+          <div class="savings__content">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-file" /></svg> Ahorra en tu factura</p>
+            <h2 class="h2 split">Compara y elige la tarifa que <em>mejor se adapta a ti.</em></h2>
+            <ul class="checks">
+              <li><span><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg></span>Precio fijo, sin horarios</li>
+              <li><span><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg></span>Tarifa especial para el coche eléctrico</li>
+              <li><span><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg></span>Compensación de excedentes solares</li>
+              <li><span><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg></span>Luz y gas en un mismo lugar</li>
+            </ul>
+            <a class="btn btn--sun magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Compara las tarifas</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CÓMO TRABAJAMOS ============ -->
+      <section class="process" id="como-trabajamos">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow eyebrow--center"><svg class="ico" aria-hidden="true"><use href="#i-sliders" /></svg> Proceso</p>
+            <h2 class="h2 split">¿Cómo trabajamos?</h2>
+          </header>
+
+          <ol class="steps">
+            <li class="steps__line" aria-hidden="true"><i class="steps__fill"></i><i class="steps__spark"></i></li>
+            <li class="step">
+              <span class="step__node"><svg class="ico" aria-hidden="true"><use href="#i-file" /></svg></span>
+              <div class="step__card"><span class="step__num">01</span><h3>Elige tu tarifa</h3><p>Luz, gas, solar o vehículo eléctrico.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__node"><svg class="ico" aria-hidden="true"><use href="#i-search" /></svg></span>
+              <div class="step__card"><span class="step__num">02</span><h3>Contrata online</h3><p>En pocos minutos, con tu factura a mano.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__node"><svg class="ico" aria-hidden="true"><use href="#i-chart" /></svg></span>
+              <div class="step__card"><span class="step__num">03</span><h3>Nos encargamos del cambio</h3><p>No tienes que llamar a tu compañía actual.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__node"><svg class="ico" aria-hidden="true"><use href="#i-sliders" /></svg></span>
+              <div class="step__card"><span class="step__num">04</span><h3>Sin cortes</h3><p>Sin obras y sin cambiar de contador.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__node"><svg class="ico" aria-hidden="true"><use href="#i-coins" /></svg></span>
+              <div class="step__card"><span class="step__num">05</span><h3>Disfruta tu precio</h3><p>Desde la primera factura.</p></div>
+            </li>
+          </ol>
+
+          <div class="guarantee">
+            <div class="guarantee__head">
+              <span class="guarantee__seal"><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg></span>
+              <h3 class="h3">Ventajas</h3>
+            </div>
+            <ul class="guarantee__list">
+              <li><i></i>Precio fijo</li>
+              <li><i></i>Sin horarios</li>
+              <li><i></i>Sin cortes</li>
+              <li><i></i>Contratación online</li>
+            </ul>
+            <a class="btn btn--sun magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Contrata online</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ÚNETE ============ -->
+      <section class="join" id="unete">
+        <div class="container join__grid">
+          <div class="join__intro">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-coins" /></svg> Precios</p>
+            <h2 class="h2 split">Todas las tarifas, <em>con su precio.</em></h2>
+            <p class="join__lead">Precios por kWh de energía, sin impuestos, según comparadores de tarifas en octubre de 2026.</p>
+            <p class="join__lead">Los precios pueden cambiar: consulta siempre el precio vigente antes de contratar.</p>
+            <a class="btn btn--sun magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ver precios vigentes</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <figure class="join__media reveal-img">
+              <img src="/img/factura-800.webp" srcset="/img/factura-800.webp 800w, /img/factura-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 100vw" alt="Revisión de facturas con calculadora" width="800" height="533" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <div class="join__blocks">
+            <article class="jblock"><h3><svg class="ico" aria-hidden="true"><use href="#i-bolt" /></svg>Luz</h3><ul><li>Sin Horarios: 0,1399 €/kWh</li><li>Tranquilísima: 0,1599 €/kWh</li><li>Te Da Más: 0,169 €/kWh</li></ul></article>
+            <article class="jblock"><h3><svg class="ico" aria-hidden="true"><use href="#i-home" /></svg>Gas</h3><ul><li>Desde 0,0799 €/kWh</li><li>Según tramo de consumo</li></ul></article>
+            <article class="jblock"><h3><svg class="ico" aria-hidden="true"><use href="#i-sun" /></svg>Solar</h3><ul><li>Consumo de red: 0,1499 €/kWh</li><li>Excedentes: 0,10 €/kWh</li></ul></article>
+            <article class="jblock jblock--accent"><h3><svg class="ico" aria-hidden="true"><use href="#i-plug" /></svg>Vehículo eléctrico</h3><p class="jblock__big">0,0809 €</p><ul><li>Punta: 0,2199 €/kWh</li><li>Valle: 0,0809 €/kWh</li></ul></article>
+            <article class="jblock jblock--wide"><h3><svg class="ico" aria-hidden="true"><use href="#i-file" /></svg>Importante</h3><p>Precios orientativos sin impuestos. Varían según la fuente y la fecha: confirma el precio vigente en repsol.es antes de contratar.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACTO ============ -->
+      <section class="contact" id="contacto">
+        <div class="contact__media" aria-hidden="true"><img src="/img/atardecer-1600.webp" srcset="/img/atardecer-800.webp 800w, /img/atardecer-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async" /></div>
+        <div class="contact__shade" aria-hidden="true"></div>
+        <div class="container contact__inner">
+          <p class="eyebrow eyebrow--center"><svg class="ico" aria-hidden="true"><use href="#i-mail" /></svg> Contacto</p>
+          <h2 class="contact__title split">Contrata tu tarifa</h2>
+          <div class="contact__ctas">
+            <a class="btn btn--sun btn--lg magnetic" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><span>Ir a repsol.es/particulares</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a class="btn btn--ghost btn--lg" href="https://www.repsol.es/particulares/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-calendar" /></svg><span>Ver tarifas</span></a>
+          </div>
+
+          <div class="contact__cards">
+            <div class="ccard"><span class="ccard__icon"><svg class="ico" aria-hidden="true"><use href="#i-sun" /></svg></span><p class="ccard__label">Web</p><p><a href="https://www.repsol.es/particulares/" target="_blank" rel="noopener">repsol.es/particulares</a></p></div>
+            <div class="ccard"><span class="ccard__icon"><svg class="ico" aria-hidden="true"><use href="#i-file" /></svg></span><p class="ccard__label">Contratación</p><p>Online, con tu factura a mano</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <a href="#inicio" class="logo" aria-label="Repsol, ir al inicio">
+            <svg class="logo__mark" aria-hidden="true"><use href="#i-mark" /></svg>
+            <span class="logo__word">Rep<b>sol</b></span>
+          </a>
+          <p>Luz, gas, solar y movilidad eléctrica para tu hogar.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Enlaces del pie">
+          <a href="#inicio">Inicio</a><a href="#servicios">Tarifas</a><a href="#descubre">Ahorra en tu factura</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#unete">Precios</a><a href="#contacto">Contacto</a>
+        </nav>
+        <div class="footer__contact">
+          <a href="https://www.repsol.es/particulares/" target="_blank" rel="noopener">repsol.es/particulares</a>
+        </div>
+      </div>
+      <div class="footer__giant" aria-hidden="true">REPSOL</div>
+      <div class="container footer__legal">
+        <p>Propuesta de diseño no oficial, sin relación con Repsol. Precios orientativos sin impuestos (oct. 2026): consulta los vigentes en repsol.es.</p>
+        <a href="#inicio" class="footer__top">Volver arriba <svg class="ico up" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+      </div>
+    </footer>
+
+
+    
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
