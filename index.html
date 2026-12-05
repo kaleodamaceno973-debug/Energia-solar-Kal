@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0806" />
+  <title>A Napoletana Pizzeria — Pizza napoletana de fermentação lenta</title>
+  <meta name="description" content="Pizza napoletana 30cm com massa de fermentação lenta e farinha 00, calzones, risotos e massas. Peça online a partir das 18h." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/img/hero-pizza.jpg" />
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" /></svg></div>
+    <div class="loader__count"><span data-loader-num>0</span>%</div>
+    <div class="loader__word">Napoletana</div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- Navegação -->
+  <header class="nav" data-nav>
+    <a class="brand" href="#topo" aria-label="A Napoletana — início">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 35H3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="22" r="2.6" fill="currentColor"/><circle cx="24" cy="27" r="2.2" fill="currentColor"/><circle cx="20" cy="14" r="1.8" fill="currentColor"/></svg>
+      <span class="brand__txt"><b>A NAPOLETANA</b><small>Pizzeria</small></span>
+    </a>
+    <nav class="nav__pill" aria-label="Principal">
+      <a href="#topo" class="is-active">Início</a>
+      <a href="#mais-pedidos">Mais pedidos</a>
+      <a href="#processo">Nossa massa</a>
+      <a href="#historia">História</a>
+      <a href="#combos">Combos</a>
+      <a href="#cardapio">Cardápio</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" data-cart-open aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2Z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="badge" data-cart-count>0</span>
+      </button>
+      <a class="btn btn--sm btn--amber nav__cta" href="#cardapio">Pedir</a>
+      <button class="icon-btn nav__burger" data-menu-toggle aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" data-mobile-menu>
+    <a href="#topo">Início</a><a href="#mais-pedidos">Mais pedidos</a><a href="#processo">Nossa massa</a><a href="#historia">História</a><a href="#combos">Combos</a><a href="#experiencias">Experiências</a><a href="#cardapio">Cardápio</a>
+  </div>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero" data-hero>
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow"></div>
+        <div class="hero__checker"></div>
+        <svg class="hero__lines" viewBox="0 0 1440 900" preserveAspectRatio="none"><path d="M-20 700 C 300 640, 520 820, 820 700 S 1300 520, 1480 600" /><path d="M-20 760 C 360 700, 560 880, 880 760 S 1320 600, 1480 680" /></svg>
+      </div>
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <img class="hero__fallback" src="/img/hero-pizza.jpg" alt="" aria-hidden="true" />
+
+      <div class="hero__content">
+        <p class="eyebrow" data-hero-eyebrow><span>Quente.</span> <span>Artesanal.</span> <span class="red">Napoletana.</span></p>
+        <h1 class="hero__title" aria-label="Sinta a fatia perfeita">
+          <span class="line"><span>SINTA A</span></span>
+          <span class="line"><span><em class="amber">FATIA</em></span></span>
+          <span class="line"><span>PERFEITA</span></span>
+        </h1>
+        <p class="hero__lead" data-hero-fade>Pizza napoletana contemporânea em Poços de Caldas. Massa de fermentação lenta com farinha 00, molho pomodori e ingredientes italianos.</p>
+        <div class="hero__ctas" data-hero-fade>
+          <a class="btn btn--amber magnetic" href="#cardapio"><span>Ver cardápio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn btn--ghost magnetic" href="#processo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Como fazemos</span></a>
+        </div>
+        <ul class="hero__feats" data-hero-feats>
+          <li><svg viewBox="0 0 24 24"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>Farinha 00</b><small>Ingredientes italianos</small></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>Fermentação lenta</b><small>Massa leve e aerada</small></div></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>A partir das 18h</b><small>Peça online</small></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div><b>Pizza premiada</b><small>Amatriciana da casa</small></div></li>
+        </ul>
+      </div>
+
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">VERA PIZZA · NAPOLETANA · 30 CM · FARINHA 00 ·</textPath></text></svg>
+        <b>30<small>cm</small></b>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Role</span><i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>Mozzarella di Búfala</span><i>✦</i><span>Molho Pomodori</span><i>✦</i><span>Farinha 00</span><i>✦</i><span>Guanciale</span><i>✦</i><span>Manjericão Fresco</span><i>✦</i><span>Presunto di Parma</span><i>✦</i><span>Burrata</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- MAIS PEDIDOS -->
+    <section class="section picks" id="mais-pedidos">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Os mais pedidos</p>
+          <h2 class="h2" data-split>Favoritas <em>da casa</em></h2>
+        </div>
+        <div class="picks__nav">
+          <button class="round-btn" data-picks-prev aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button class="round-btn" data-picks-next aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
+      <div class="picks__rail" data-picks tabindex="0" aria-label="Pizzas mais pedidas"></div>
+      <div class="picks__progress" aria-hidden="true"><i data-picks-bar></i></div>
+    </section>
+
+    <!-- PROCESSO (scroll de descoberta) -->
+    <section class="process" id="processo" data-process>
+      <div class="process__stage">
+        <div class="process__intro">
+          <p class="kicker">Role para descobrir</p>
+          <h2 class="h2 process__title">O que existe dentro de <em>uma napoletana</em></h2>
+        </div>
+
+        <div class="process__scene" aria-hidden="true">
+          <div class="process__aperture" data-aperture>
+            <div class="layers" data-layers>
+              <div class="layer layer--peel"></div>
+              <div class="layer layer--dough"><i></i></div>
+              <div class="layer layer--sauce"></div>
+              <div class="layer layer--cheese"></div>
+              <div class="layer layer--basil"></div>
+            </div>
+            <img class="process__final" src="/img/margherita-real.jpg" alt="" data-final loading="lazy" />
+          </div>
+          <svg class="process__orbit" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" /><circle cx="300" cy="300" r="250" /></svg>
+        </div>
+
+        <ol class="steps" data-steps>
+          <li class="step"><span class="step__n">01</span><h3>Farinha 00</h3><p>Massa de fermentação lenta, leve, aerada e com borda alta e tostada.</p></li>
+          <li class="step"><span class="step__n">02</span><h3>Molho pomodori</h3><p>Tomate italiano, base de quase todas as nossas pizzas.</p></li>
+          <li class="step"><span class="step__n">03</span><h3>Mozzarella & parmesão</h3><p>Queijo que derrete e estica — com opção de búfala e burrata.</p></li>
+          <li class="step"><span class="step__n">04</span><h3>Manjericão fresco</h3><p>O toque final de toda napoletana de verdade.</p></li>
+        </ol>
+        <div class="process__meter" aria-hidden="true"><i data-meter></i></div>
+      </div>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="stats">
+      <div class="stat"><b data-count="22">0</b><span>sabores de pizza napoletana</span></div>
+      <div class="stat"><b data-count="30" data-suffix="cm">0</b><span>cada pizza, bem servida</span></div>
+      <div class="stat"><b data-count="11">0</b><span>categorias no cardápio</span></div>
+      <div class="stat"><b data-count="18" data-suffix="h">0</b><span>horário de abertura</span></div>
+    </section>
+
+    <!-- HISTÓRIA (antes / depois) -->
+    <section class="story" id="historia" data-story>
+      <div class="story__stage">
+        <div class="story__frame">
+          <img class="story__img story__img--then" src="/img/fachada-2021.jpg" alt="A fachada da A Napoletana em 2021, antes da inauguração" loading="lazy" />
+          <div class="story__now" data-story-now><img class="story__img" src="/img/salao-festa.jpg" alt="Salão da A Napoletana cheio, com mesa longa de toalha xadrez" loading="lazy" /></div>
+          <span class="story__handle" data-story-handle aria-hidden="true"><i></i></span>
+        </div>
+        <div class="story__text">
+          <p class="kicker">Nossa história</p>
+          <div class="story__year" aria-hidden="true"><span data-story-year>2021</span></div>
+          <div class="story__copy">
+            <div class="story__chapter" data-chapter="0"><h2 class="h2">Tudo começa com <em>um sonho</em></h2><p>Foi assim que começamos, em 2021: uma porta de enrolar, uma escada e muita vontade de fazer a verdadeira pizza napoletana.</p></div>
+            <div class="story__chapter" data-chapter="1"><h2 class="h2">Massa, fogo <em>e coragem</em></h2><p>Cinco anos depois, o forno segue aceso, o salão vive cheio e a mesa de toalha xadrez virou ponto de encontro em Poços de Caldas.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBOS -->
+    <section class="section combos" id="combos">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Oferta especial</p>
+          <h2 class="h2" data-split>Combos <em>pra dividir</em></h2>
+        </div>
+      </div>
+      <div class="combos__grid" data-combos></div>
+    </section>
+
+    <!-- EXPERIÊNCIAS -->
+    <section class="section exp" id="experiencias">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Experiências</p>
+          <h2 class="h2" data-split>Mais que <em>uma pizzaria</em></h2>
+        </div>
+        <a class="btn btn--ghost magnetic exp__wa" href="https://wa.me/553530643874?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20uma%20reserva." target="_blank" rel="noopener"><span class="play wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.5-2.3-1.8-2.8-2.8l.9-1-1-2Z" fill="currentColor"/></svg></span><span>Reservas: (35) 3064-3874</span></a>
+      </div>
+      <div class="exp__grid">
+        <article class="exp__card exp__card--big" data-exp>
+          <img src="/img/chef-forno.jpg" alt="Pizzaiolo retirando uma margherita do forno" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Curso</span><h3>Imersão Napoletana</h3><p>Da massa ao forno: aulas práticas dentro da pizzaria, com nossos chefs, para quem quer dominar a verdadeira pizza napoletana. Turmas pequenas.</p></div>
+        </article>
+        <article class="exp__card" data-exp>
+          <img src="/img/salao-mesas.jpg" alt="Grupo reunido em mesa longa no salão" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Grupos</span><h3>Confraternizações</h3><p>Reúna equipe, família ou amigos para uma noite inesquecível.</p></div>
+        </article>
+        <article class="exp__card" data-exp>
+          <img src="/img/mesa-velas.jpg" alt="Mesa posta à luz de velas" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Noites especiais</span><h3>Datas para celebrar</h3><p>Mesa posta, luz baixa e pizza saindo do forno — reserve com antecedência.</p></div>
+        </article>
+        <article class="exp__card" data-exp>
+          <img src="/img/imersao-turma.jpg" alt="Turma da Imersão Napoletana com certificados" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Turmas</span><h3>Forno aceso, massa viva</h3><p>Cada aluno faz a sua pizza e sai com certificado de participação.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="section menu" id="cardapio">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Cardápio completo</p>
+          <h2 class="h2" data-split>Escolha a <em>sua</em></h2>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorias" data-tabs></div>
+      <div class="menu__grid" data-menu></div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final">
+      <div class="final__img" data-final-img><img src="/img/salao.jpg" alt="" loading="lazy" /></div>
+      <div class="final__content">
+        <p class="kicker">A partir das 18h</p>
+        <h2 class="final__title" data-split>Saiu do forno.<br /><em>Falta você.</em></h2>
+        <a class="btn btn--amber btn--lg magnetic" href="https://pedido.anota.ai/loja/a-napoletana-pizzeria?f=msa" target="_blank" rel="noopener"><span>Fazer pedido agora</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">NAPOLETANA</div>
+    <div class="footer__info">
+      <div><small>Endereço</small><a href="https://www.google.com/maps/search/?api=1&query=A+Napoletana+Pizzeria+Avenida+Jo%C3%A3o+Pinheiro+819+Po%C3%A7os+de+Caldas" target="_blank" rel="noopener">Av. João Pinheiro, 819<br />Poços de Caldas — MG</a></div>
+      <div><small>Reservas & WhatsApp</small><a href="https://wa.me/553530643874?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20uma%20reserva." target="_blank" rel="noopener">(35) 3064-3874</a></div>
+      <div><small>Horário</small><span>Abertura às 18h</span></div>
+      <div><small>Delivery</small><a href="https://pedido.anota.ai/loja/a-napoletana-pizzeria?f=msa" target="_blank" rel="noopener">Pedir online ↗</a></div>
+    </div>
+    <div class="footer__row">
+      <span>© <span data-year></span> A Napoletana Pizzeria</span>
+      <span>Pizza napoletana contemporânea</span>
+      <a href="https://pedido.anota.ai/loja/a-napoletana-pizzeria?f=msa" target="_blank" rel="noopener">Pedir pelo Anota AI ↗</a>
+    </div>
+  </footer>
+
+  <!-- Sacola -->
+  <div class="cart" data-cart aria-hidden="true">
+    <div class="cart__backdrop" data-cart-close></div>
+    <aside class="cart__panel" role="dialog" aria-modal="true" aria-label="Sacola">
+      <header class="cart__head"><h3>Sua sacola</h3><button class="icon-btn" data-cart-close aria-label="Fechar sacola"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2"/></svg></button></header>
+      <ul class="cart__list" data-cart-list></ul>
+      <footer class="cart__foot">
+        <div class="cart__total"><span>Total estimado</span><b data-cart-total>R$ 0,00</b></div>
+        <a class="btn btn--amber btn--block" href="https://pedido.anota.ai/loja/a-napoletana-pizzeria?f=msa" target="_blank" rel="noopener" data-cart-checkout>Finalizar no Anota AI</a>
+        <small>O pedido é concluído na nossa loja oficial do Anota AI.</small>
+      </footer>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
