@@ -39,3 +39,14 @@ O ideal é foto quadrada, vista de cima, sobre a toalha xadrez (mín. 800×800).
 - `prefers-reduced-motion`: sem scroll suave, sem pin e sem 3D animado; conteúdo estático.
 - Sem WebGL: o hero mostra uma imagem girando no lugar da cena 3D.
 - O 3D pausa fora da tela e com a aba oculta; DPR máximo 2 (1,75 no celular).
+
+## Animação "Veja a sua napoletana nascer"
+
+A montagem usa a foto real da Margherita (`public/img/margherita-real.jpg`), separada em camadas:
+massa crua, molho, 15 pedaços de mozzarella, 5 folhas de manjericão e a pizza assada (`public/img/montagem/`).
+Para refazer com outra foto vista de cima: troque `margherita-real.jpg` e rode
+
+```bash
+pip install numpy opencv-python-headless
+python3 tools/separar-camadas.py
+```

@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { CATEGORIAS, MAIS_PEDIDOS, LOJA, brl } from './data.js';
 import { createHero3D } from './hero3d.js';
+import MONTAGEM from './montagem.json';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -329,28 +330,11 @@ if (finePointer && !reduced) {
 }
 
 /* =========================================================
-   Seção "processo": camadas da pizza (SVG gerado)
+   Seção "processo": peças reais (queijo e manjericão) da foto
    ========================================================= */
-(() => {
-  let seed = 11;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  let cheese = '<svg viewBox="0 0 100 100">';
-  for (let i = 0; i < 16; i++) {
-    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 34;
-    const x = 50 + Math.cos(a) * r, y = 50 + Math.sin(a) * r, s = 5 + rnd() * 6;
-    cheese += `<path d="M${x - s} ${y} C ${x - s} ${y - s * 1.1}, ${x + s * 0.9} ${y - s}, ${x + s} ${y} S ${x - s * 0.3} ${y + s * 1.2}, ${x - s} ${y}Z" fill="#fff4dc" opacity="${0.88 + rnd() * 0.12}"/>`;
-  }
-  cheese += '</svg>';
-  let basil = '<svg viewBox="0 0 100 100">';
-  for (let i = 0; i < 7; i++) {
-    const a = rnd() * Math.PI * 2, r = 8 + rnd() * 26;
-    const x = 50 + Math.cos(a) * r, y = 50 + Math.sin(a) * r, rot = rnd() * 360, s = 0.8 + rnd() * 0.5;
-    basil += `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 -6 C 5 -4, 5 4, 0 7 C -5 4, -5 -4, 0 -6Z" fill="#2f7d33"/><path d="M0 -5 L0 6" stroke="#5fb65f" stroke-width=".5"/></g>`;
-  }
-  basil += '</svg>';
-  $('.layer--cheese').innerHTML = cheese;
-  $('.layer--basil').innerHTML = basil;
-})();
+const piecesEl = $('[data-pieces]');
+piecesEl.innerHTML = MONTAGEM.pieces.map((p) =>
+  `<img src="/img/montagem/${p.f}.webp" alt="" loading="lazy" data-kind="${p.k}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%" />`).join('');
 
 /* =========================================================
    Divisão de texto por palavras (máscara)
@@ -456,54 +440,81 @@ function scrollAnimations() {
       gsap.to(o, { v: end, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' }, onUpdate: () => (el.textContent = Math.round(o.v) + suf) });
     });
 
-    // ===== seção de descoberta (pin + scrub) =====
+    // ===== montagem da pizza real (pin + scrub) =====
     const steps = $$('.step');
-    const layers = {
-      group: $('[data-layers]'), peel: $('.layer--peel'), dough: $('.layer--dough'), sauce: $('.layer--sauce'),
-      cheese: $('.layer--cheese'), basil: $('.layer--basil'),
-    };
-    const Z = mobile ? 0.55 : 1;
-    gsap.set(layers.group, { rotationX: 0, rotationZ: 0, scale: 0.55 });
-    gsap.set([layers.dough, layers.sauce, layers.cheese, layers.basil], { opacity: 0, z: 0 });
-    gsap.set([layers.sauce, layers.cheese, layers.basil], { y: -60 });
+    const build = $('[data-build]');
+    const dough = $('[data-dough]');
+    const sauce = $('[data-sauce]');
+    const cheese = $$('[data-kind="queijo"]', piecesEl);
+    const basil = $$('[data-kind="manjericao"]', piecesEl);
+    const rnd = gsap.utils.random;
+    const shuffled = gsap.utils.shuffle([...cheese]);
+    const Z = mobile ? 0.6 : 1;
+
+    gsap.set(build, { rotationX: 0, rotationZ: 0, scale: 0.7 });
+    gsap.set(dough, { scale: 0.26, rotation: -160, filter: 'drop-shadow(0 18px 24px rgba(0,0,0,.45)) brightness(1.05)' });
+    gsap.set(sauce, { clipPath: 'circle(0% at 50% 50%)', rotation: -140 });
+    gsap.set([...cheese, ...basil], { opacity: 0 });
+    cheese.forEach((el) => gsap.set(el, { z: rnd(260, 420) * Z, y: rnd(-60, -20), rotation: rnd(-50, 50), scale: 1.25 }));
+    basil.forEach((el) => gsap.set(el, { z: rnd(380, 520) * Z, y: rnd(-80, -30), x: rnd(-40, 40), rotation: rnd(-180, 180), scale: 1.3 }));
     gsap.set(steps, { opacity: 0, y: 30 });
     gsap.set('[data-aperture]', { clipPath: 'circle(8% at 50% 50%)' });
 
+    const show = (i, at) => {
+      if (i > 0) ptl.to(steps[i - 1], { opacity: 0, y: -30, duration: 0.35 }, at);
+      ptl.to(steps[i], { opacity: 1, y: 0, duration: 0.45 }, at + 0.2);
+    };
     const ptl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
       scrollTrigger: {
-        trigger: '[data-process]', start: 'top top', end: () => '+=' + window.innerHeight * (mobile ? 3.2 : 3.6),
+        trigger: '[data-process]', start: 'top top', end: () => '+=' + window.innerHeight * (mobile ? 4 : 4.6),
         pin: '.process__stage', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: (s) => gsap.set('[data-meter]', { scaleY: s.progress }),
       },
     });
     ptl
-      // abertura circular revela a cena
       .to('[data-aperture]', { clipPath: 'circle(140% at 50% 50%)', duration: 1 }, 0)
-      .to(layers.group, { scale: 1, rotationX: 58, rotationZ: -18, duration: 1.4 }, 0.2)
       .to('.process__intro', { y: -40, opacity: 0.25, duration: 1 }, 0.4)
-      .to('.process__orbit', { rotation: 90, duration: 8, ease: 'none' }, 0)
-      // 1 — massa
-      .to(layers.dough, { opacity: 1, z: 40 * Z, duration: 0.8 }, 1.2)
-      .to(steps[0], { opacity: 1, y: 0, duration: 0.5 }, 1.3)
-      // 2 — molho
-      .to(steps[0], { opacity: 0, y: -30, duration: 0.4 }, 2.2)
-      .to(layers.sauce, { opacity: 1, y: 0, z: 110 * Z, duration: 0.9 }, 2.2)
-      .to(steps[1], { opacity: 1, y: 0, duration: 0.5 }, 2.5)
-      // 3 — queijo
-      .to(steps[1], { opacity: 0, y: -30, duration: 0.4 }, 3.4)
-      .to(layers.cheese, { opacity: 1, y: 0, z: 180 * Z, duration: 0.9 }, 3.4)
-      .to(steps[2], { opacity: 1, y: 0, duration: 0.5 }, 3.7)
-      // 4 — manjericão
-      .to(steps[2], { opacity: 0, y: -30, duration: 0.4 }, 4.6)
-      .to(layers.basil, { opacity: 1, y: 0, z: 250 * Z, duration: 0.9 }, 4.6)
-      .to(steps[3], { opacity: 1, y: 0, duration: 0.5 }, 4.9)
-      // as camadas se juntam e viram a pizza pronta
-      .to([layers.dough, layers.sauce, layers.cheese, layers.basil], { z: 0, duration: 1, stagger: 0.05 }, 5.9)
-      .to(layers.group, { rotationX: 0, rotationZ: 0, duration: 1 }, 5.9)
-      .to('[data-final]', { opacity: 1, scale: 1, duration: 0.8 }, 6.6)
-      .to('.process__intro', { opacity: 1, y: 0, duration: 0.6 }, 6.6)
-      .to('.process__orbit circle', { stroke: 'rgba(247,168,35,.5)', duration: 0.6 }, 6.6);
+      .to('.process__orbit', { rotation: 120, duration: 9.5, ease: 'none' }, 0)
+      .to(build, { scale: 1, rotationX: 52, rotationZ: -14, duration: 1.4 }, 0.2)
+      // 1 — a bolinha de massa é aberta à mão
+      .to('[data-flour]', { opacity: 1, scale: 1.05, duration: 0.5, ease: 'power1.out' }, 0.9)
+      .to(dough, { scale: 0.55, rotation: -60, duration: 0.6, ease: 'power1.inOut' }, 1)
+      .to(dough, { scale: 1.04, rotation: 15, duration: 0.7, ease: 'power2.out' }, 1.6)
+      .to(dough, { scale: 1, rotation: 0, duration: 0.3, ease: 'power1.inOut' }, 2.3)
+      .to('[data-flour]', { opacity: 0.4, duration: 0.4 }, 2.3);
+    show(0, 1.0);
+    // 2 — molho em espiral, do centro para fora
+    ptl.to(sauce, { clipPath: 'circle(52% at 50% 50%)', rotation: 0, duration: 1.1, ease: 'power1.inOut' }, 2.7);
+    show(1, 2.6);
+    // 3 — mozzarella caindo pedaço a pedaço
+    shuffled.forEach((el, i) => {
+      const t = 3.9 + i * 0.07;
+      ptl.to(el, { opacity: 1, duration: 0.15, ease: 'none' }, t)
+        .to(el, { z: 0, y: 0, rotation: 0, scale: 1, duration: 0.45, ease: 'power3.in' }, t)
+        .to(el, { scaleY: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, t + 0.45);
+    });
+    show(2, 3.8);
+    // 4 — manjericão
+    basil.forEach((el, i) => {
+      const t = 5.4 + i * 0.12;
+      ptl.to(el, { opacity: 1, duration: 0.15, ease: 'none' }, t)
+        .to(el, { z: 0, y: 0, x: 0, rotation: 0, scale: 1, duration: 0.6, ease: 'power2.inOut' }, t);
+    });
+    show(3, 5.3);
+    // 5 — forno: brilho, calor e a borda dourando (vira a foto real)
+    ptl.to(build, { rotationX: 38, rotationZ: 6, scale: 1.03, duration: 1.1 }, 6.5)
+      .to('[data-glow]', { opacity: 1, scale: 1.15, duration: 0.8 }, 6.6)
+      .to('[data-heat]', { opacity: 1, duration: 0.5 }, 6.7)
+      .to('[data-heat]', { scale: 1.06, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 6.8)
+      .to('[data-baked]', { opacity: 1, duration: 1, ease: 'power1.in' }, 7.0)
+      .to('[data-flour]', { opacity: 0, duration: 0.4 }, 7.0)
+      .to('[data-heat]', { opacity: 0, duration: 0.6 }, 7.9)
+      .to('[data-glow]', { opacity: 0.35, scale: 1, duration: 0.8 }, 8)
+      .to(build, { rotationX: 0, rotationZ: 0, scale: 1, duration: 1 }, 8.1)
+      .to('.process__intro', { opacity: 1, y: 0, duration: 0.6 }, 8.6)
+      .to('.process__orbit circle', { stroke: 'rgba(247,168,35,.5)', duration: 0.6 }, 8.6);
+    show(4, 6.5);
 
     // ===== história: antes → depois (pin + scrub) =====
     const yearEl = $('[data-story-year]');
