@@ -225,6 +225,7 @@ renderCart();
    Nav + menu mobile
    ========================================================= */
 const nav = $('[data-nav]');
+let navHidden = false;
 const burger = $('[data-menu-toggle]');
 const mobileMenu = $('[data-mobile-menu]');
 function closeMobileMenu() {
@@ -243,7 +244,12 @@ ScrollTrigger.create({
   onUpdate: (self) => {
     const y = self.scroll();
     nav.classList.toggle('is-scrolled', y > 40);
-    nav.classList.toggle('is-hidden', self.direction === 1 && y > 500 && !mobileMenu.classList.contains('is-open'));
+    const hide = self.direction === 1 && y > 500 && !mobileMenu.classList.contains('is-open');
+    if (hide !== navHidden) {
+      navHidden = hide;
+      nav.classList.toggle('is-hidden', hide);
+      gsap.to(nav, { yPercent: hide ? -110 : 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+    }
   },
 });
 const navLinks = $$('.nav__pill a');
@@ -382,7 +388,7 @@ function heroIntro() {
     .from('[data-hero-feats] > li', { y: 20, duration: 0.8, stagger: 0.08 }, 0.9)
     .to('.hero__lines path', { strokeDashoffset: 0, duration: 2.6, stagger: 0.2, ease: 'power2.inOut' }, 0.2)
     .from('.stamp', { scale: 0, rotate: -120, duration: 1.4, ease: 'back.out(1.6)' }, 0.9)
-    .from('.nav', { y: -40, opacity: 0, duration: 1 }, 0.4);
+    .from('.nav', { opacity: 0, duration: 1, clearProps: 'opacity' }, 0.4);
   if (hero3d) {
     const o = { v: 0 };
     tl.to(o, { v: 1, duration: 2.6, ease: 'power2.inOut', onUpdate: () => hero3d.setIntro(o.v) }, 0);
@@ -409,13 +415,20 @@ function scrollAnimations() {
     const track = $('[data-marquee]');
     if (!track.dataset.cloned) { track.innerHTML += track.innerHTML; track.dataset.cloned = '1'; }
     const loop = gsap.to(track, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+    // um único tick decai o "boost" — sem criar tweens a cada evento de scroll
+    let boost = 0, dir = 1;
     ScrollTrigger.create({
       onUpdate: (s) => {
-        const v = Math.min(Math.abs(s.getVelocity()) / 400, 6);
-        gsap.to(loop, { timeScale: (s.direction === -1 ? -1 : 1) * (1 + v), duration: 0.3, overwrite: true });
-        gsap.to(loop, { timeScale: s.direction === -1 ? -1 : 1, duration: 1.2, delay: 0.3 });
+        boost = Math.max(boost, Math.min(Math.abs(s.getVelocity()) / 400, 6));
+        dir = s.direction === -1 ? -1 : 1;
       },
     });
+    const marqueeTick = () => {
+      boost *= 0.93;
+      if (boost < 0.01) boost = 0;
+      loop.timeScale(dir * (1 + boost));
+    };
+    gsap.ticker.add(marqueeTick);
 
     // títulos com máscara por palavra
     $$('[data-split]').forEach((el) => {
@@ -452,7 +465,7 @@ function scrollAnimations() {
     const Z = mobile ? 0.6 : 1;
 
     gsap.set(build, { rotationX: 0, rotationZ: 0, scale: 0.7 });
-    gsap.set(dough, { scale: 0.26, rotation: -160, filter: 'drop-shadow(0 18px 24px rgba(0,0,0,.45)) brightness(1.05)' });
+    gsap.set(dough, { scale: 0.26, rotation: -160, force3D: true });
     gsap.set(sauce, { clipPath: 'circle(0% at 50% 50%)', rotation: -140 });
     gsap.set([...cheese, ...basil], { opacity: 0 });
     cheese.forEach((el) => gsap.set(el, { z: rnd(260, 420) * Z, y: rnd(-60, -20), rotation: rnd(-50, 50), scale: 1.25 }));
@@ -468,7 +481,7 @@ function scrollAnimations() {
       defaults: { ease: 'power2.inOut' },
       scrollTrigger: {
         trigger: '[data-process]', start: 'top top', end: () => '+=' + window.innerHeight * (mobile ? 4 : 4.6),
-        pin: '.process__stage', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
+        pin: '.process__stage', scrub: mobile ? 0.35 : 0.8, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: (s) => gsap.set('[data-meter]', { scaleY: s.progress }),
       },
     });
@@ -521,7 +534,7 @@ function scrollAnimations() {
     const yr = { v: 2021 };
     gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '[data-story]', start: 'top top', end: () => '+=' + window.innerHeight * 1.8, pin: '.story__stage', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '[data-story]', start: 'top top', end: () => '+=' + window.innerHeight * 1.8, pin: '.story__stage', scrub: mobile ? 0.35 : 0.8, anticipatePin: 1, invalidateOnRefresh: true },
     })
       .from('.story__frame', { clipPath: 'inset(12% 10% round 28px)', duration: 0.5, ease: 'power2.out' }, 0)
       .to('.story__img--then', { scale: 1, duration: 2 }, 0)
@@ -544,6 +557,7 @@ function scrollAnimations() {
     gsap.fromTo('[data-final-img] img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from('.footer__big', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 95%' } });
 
+    return () => gsap.ticker.remove(marqueeTick);
   });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {

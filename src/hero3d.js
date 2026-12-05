@@ -14,7 +14,7 @@ export function createHero3D(canvas, { reduced = false } = {}) {
   if (!renderer.getContext()) return null;
 
   const isMobile = matchMedia('(max-width: 760px)').matches;
-  const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2);
+  const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
   renderer.setPixelRatio(DPR);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

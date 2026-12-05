@@ -88,10 +88,9 @@ em { font-style: normal; }
 /* ---------- nav ---------- */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; padding: calc(14px + env(safe-area-inset-top)) var(--pad) 14px; transition: transform .5s var(--ease), background .4s;
+  gap: 16px; padding: calc(14px + env(safe-area-inset-top)) var(--pad) 14px; transition: background .4s;
 }
 .nav.is-scrolled { background: linear-gradient(rgba(11,8,6,.85), rgba(11,8,6,0)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.nav.is-hidden { transform: translateY(-110%); }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand__mark { width: 30px; height: 30px; color: var(--amber); }
 .brand__txt { display: flex; flex-direction: column; line-height: 1; }
@@ -434,10 +433,10 @@ em { font-style: normal; }
 .cart__total { display: flex; justify-content: space-between; font-size: 18px; }
 .cart__total b { color: var(--amber); }
 .toast {
-  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 85; transform: translate(-50%, 140%); padding: 12px 20px;
-  border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; transition: transform .5s var(--ease); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 85; transform: translate(-50%, 160%); opacity: 0; visibility: hidden; pointer-events: none; padding: 12px 20px;
+  border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; transition: transform .5s var(--ease), opacity .3s, visibility 0s .5s; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
 }
-.toast.is-show { transform: translate(-50%, 0); }
+.toast.is-show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .5s var(--ease), opacity .3s; }
 
 /* ---------- reveal base ---------- */
 .js [data-reveal], .js [data-hero-fade], .js [data-hero-feats] > li { opacity: 0; }
@@ -447,3 +446,17 @@ em { font-style: normal; }
   .grain, .stamp svg, .hero__scroll i, .hero__fallback { animation: none !important; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* ---------- celular / toque: menos pintura por frame ---------- */
+@media (max-width: 760px), (pointer: coarse) {
+  .grain { animation: none; inset: 0; opacity: .05; }
+  .nav.is-scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(rgba(11,8,6,.94) 55%, rgba(11,8,6,0)); }
+  .tabs { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20,14,10,.96); }
+  .build__pieces img { filter: none; }
+  .build__dough, .build__baked { filter: none; }
+  .exp__card img { transition: none; }
+}
+
+/* toque mais responsivo: sem atraso de duplo toque e sem flash azul */
+a, button, [role="tab"], label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
