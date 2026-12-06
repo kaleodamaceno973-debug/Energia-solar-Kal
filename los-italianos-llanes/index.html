@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0806" />
+  <title>Los Italianos Llanes — Pasta &amp; Pizza italiana en Llanes, Asturias</title>
+  <meta name="description" content="Los Italianos, pasta y pizza italiana en el casco antiguo de Llanes (Asturias). Pizzas al horno, carbonara, lasaña, risotto y tiramisú. Reserva tu mesa." />
+  <meta property="og:title" content="Los Italianos Llanes — Pasta &amp; Pizza" />
+  <meta property="og:description" content="Pasta y pizza italiana en el corazón de Llanes, Asturias." />
+  <meta property="og:image" content="/img/hero-pizza.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/img/hero-pizza.jpg" />
+</head>
+<body>
+  <!-- Cargador -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" /></svg></div>
+    <div class="loader__count"><span data-loader-num>0</span>%</div>
+    <div class="loader__word">Los Italianos</div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- Navegación -->
+  <header class="nav" data-nav>
+    <a class="brand" href="#topo" aria-label="Los Italianos — inicio">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 35H3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="22" r="2.6" fill="currentColor"/><circle cx="24" cy="27" r="2.2" fill="currentColor"/><circle cx="20" cy="14" r="1.8" fill="currentColor"/></svg>
+      <span class="brand__txt"><b>LOS ITALIANOS</b><small>Pasta &amp; Pizza · Llanes</small></span>
+    </a>
+    <nav class="nav__pill" aria-label="Principal">
+      <a href="#topo" class="is-active">Inicio</a>
+      <a href="#favoritos">Favoritos</a>
+      <a href="#la-masa">La pizza</a>
+      <a href="#historia">Historia</a>
+      <a href="#menus">Menús</a>
+      <a href="#carta">Carta</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" data-cart-open aria-label="Abrir mi pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2Z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="badge" data-cart-count>0</span>
+      </button>
+      <a class="btn btn--sm btn--amber nav__cta" href="tel:+34695063050">Reservar</a>
+      <button class="icon-btn nav__burger" data-menu-toggle aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" data-mobile-menu>
+    <a href="#topo">Inicio</a><a href="#favoritos">Favoritos</a><a href="#la-masa">La pizza</a><a href="#historia">Historia</a><a href="#menus">Menús</a><a href="#experiencias">Experiencias</a><a href="#carta">Carta</a>
+  </div>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero" data-hero>
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow"></div>
+        <div class="hero__checker"></div>
+        <svg class="hero__lines" viewBox="0 0 1440 900" preserveAspectRatio="none"><path d="M-20 700 C 300 640, 520 820, 820 700 S 1300 520, 1480 600" /><path d="M-20 760 C 360 700, 560 880, 880 760 S 1320 600, 1480 680" /></svg>
+      </div>
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <img class="hero__fallback" src="/img/hero-pizza.jpg" alt="" aria-hidden="true" />
+
+      <div class="hero__content">
+        <p class="eyebrow" data-hero-eyebrow><span>Caliente.</span> <span>Artesanal.</span> <span class="red">Italiana.</span></p>
+        <h1 class="hero__title" aria-label="Siente Italia en Llanes">
+          <span class="line"><span>SIENTE</span></span>
+          <span class="line"><span><em class="amber">ITALIA</em></span></span>
+          <span class="line"><span>EN LLANES</span></span>
+        </h1>
+        <p class="hero__lead" data-hero-fade>Pasta y pizza italiana en el casco antiguo de Llanes. Recetas de siempre, ingredientes italianos y el horno encendido para ti.</p>
+        <div class="hero__ctas" data-hero-fade>
+          <a class="btn btn--amber magnetic" href="#carta"><span>Ver la carta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn btn--ghost magnetic" href="#la-masa"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Cómo la hacemos</span></a>
+        </div>
+        <ul class="hero__feats" data-hero-feats>
+          <li><svg viewBox="0 0 24 24"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>Cocina italiana</b><small>Pasta y pizza</small></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>Del horno</b><small>Hecha al momento</small></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>En Llanes</b><small>Plaza de la Constitución</small></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div><b>La favorita</b><small>Nuestra carbonara</small></div></li>
+        </ul>
+      </div>
+
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">PASTA · PIZZA · LLANES · ASTURIAS ·</textPath></text></svg>
+        <b>Ciao<small>Llanes</small></b>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Desliza</span><i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>Mozzarella di Bufala</span><i>✦</i><span>Salsa de tomate</span><i>✦</i><span>Parmigiano Reggiano</span><i>✦</i><span>Guanciale</span><i>✦</i><span>Albahaca fresca</span><i>✦</i><span>Prosciutto di Parma</span><i>✦</i><span>Burrata</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- FAVORITOS -->
+    <section class="section picks" id="favoritos">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Los más pedidos</p>
+          <h2 class="h2" data-split>Favoritos <em>de la casa</em></h2>
+        </div>
+        <div class="picks__nav">
+          <button class="round-btn" data-picks-prev aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button class="round-btn" data-picks-next aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
+      <div class="picks__rail" data-picks tabindex="0" aria-label="Platos más pedidos"></div>
+      <div class="picks__progress" aria-hidden="true"><i data-picks-bar></i></div>
+    </section>
+
+    <!-- PROCESO (scroll para descubrir) -->
+    <section class="process" id="la-masa" data-process>
+      <div class="process__stage">
+        <div class="process__intro">
+          <p class="kicker">Desliza para descubrir</p>
+          <h2 class="h2 process__title">Mira cómo nace <em>tu pizza</em></h2>
+        </div>
+
+        <div class="process__scene" aria-hidden="true">
+          <div class="process__aperture" data-aperture>
+            <div class="build" data-build>
+              <div class="build__glow" data-glow></div>
+              <div class="build__peel"></div>
+              <div class="build__flour" data-flour></div>
+              <img class="build__dough" src="/img/montagem/massa.webp" alt="" data-dough loading="lazy" />
+              <div class="build__sauce" data-sauce><img src="/img/montagem/molho.webp" alt="" loading="lazy" /></div>
+              <div class="build__pieces" data-pieces></div>
+              <img class="build__baked" src="/img/montagem/assada.webp" alt="" data-baked loading="lazy" />
+              <div class="build__heat" data-heat></div>
+            </div>
+          </div>
+          <svg class="process__orbit" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" /><circle cx="300" cy="300" r="250" /></svg>
+        </div>
+
+        <ol class="steps" data-steps>
+          <li class="step"><span class="step__n">01 / 05</span><h3>La masa</h3><p>Estirada a mano, del centro hacia fuera: fina, ligera y con el borde justo.</p></li>
+          <li class="step"><span class="step__n">02 / 05</span><h3>Salsa de tomate</h3><p>Repartida en espiral, sin llegar al borde.</p></li>
+          <li class="step"><span class="step__n">03 / 05</span><h3>Mozzarella di bufala</h3><p>En trozos, repartida a mano: cremosa por dentro, fundida por fuera.</p></li>
+          <li class="step"><span class="step__n">04 / 05</span><h3>Hojas frescas</h3><p>Rúcula y albahaca: el toque verde de toda buena pizza italiana.</p></li>
+          <li class="step"><span class="step__n">05 / 05</span><h3>Al horno</h3><p>Calor intenso: el borde se dora, el queso se funde. Lista para la mesa.</p></li>
+        </ol>
+        <div class="process__meter" aria-hidden="true"><i data-meter></i></div>
+      </div>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="stats">
+      <div class="stat"><b data-count="14">0</b><span>pizzas en la carta</span></div>
+      <div class="stat"><b data-count="7">0</b><span>platos de pasta y risotto</span></div>
+      <div class="stat"><b data-count="8">0</b><span>secciones en la carta</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>receta italiana</span></div>
+    </section>
+
+    <!-- HISTORIA (antes / después) -->
+    <section class="story" id="historia" data-story>
+      <div class="story__stage">
+        <div class="story__frame">
+          <img class="story__img story__img--then" src="/img/calzone.jpg" alt="Manos de cocinero sirviendo un calzone recién horneado" loading="lazy" />
+          <div class="story__now" data-story-now><img class="story__img" src="/img/salao.jpg" alt="Comedor de un restaurante italiano con mesas de madera" loading="lazy" /></div>
+          <span class="story__handle" data-story-handle aria-hidden="true"><i></i></span>
+        </div>
+        <div class="story__text">
+          <p class="kicker">Nuestra historia</p>
+          <div class="story__year" aria-hidden="true"><span data-story-year>Italia</span></div>
+          <div class="story__copy">
+            <div class="story__chapter" data-chapter="0"><h2 class="h2">Todo empieza <em>en Italia</em></h2><p>Recetas que pasan de generación en generación: masa, tomate, queso y mucha paciencia.</p></div>
+            <div class="story__chapter" data-chapter="1"><h2 class="h2">Y llega <em>a Llanes</em></h2><p>Hoy esas recetas se sirven en el casco antiguo de Llanes, para compartir sin prisas y en buena compañía.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚS -->
+    <section class="section combos" id="menus">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Oferta especial</p>
+          <h2 class="h2" data-split>Menús <em>para compartir</em></h2>
+        </div>
+      </div>
+      <div class="combos__grid" data-combos></div>
+    </section>
+
+    <!-- EXPERIENCIAS -->
+    <section class="section exp" id="experiencias">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Experiencias</p>
+          <h2 class="h2" data-split>Más que <em>una pizzería</em></h2>
+        </div>
+        <a class="btn btn--ghost magnetic exp__wa" href="tel:+34695063050"><span class="play wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9.4 3l1.4 4.2-2 1.4a12 12 0 0 0 6.6 6.6l1.4-2 4.2 1.4-.5 2.8c-.2 1-1.1 1.6-2.1 1.6C10.8 19 5 13.2 5 5.6c0-1 .6-1.9 1.6-2.1Z" fill="currentColor"/></svg></span><span>Reservas: +34 695 06 30 50</span></a>
+      </div>
+      <div class="exp__grid">
+        <article class="exp__card exp__card--big" data-exp>
+          <img src="/img/pasta.jpg" alt="Plato de tagliatelle con ragù" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Cocina</span><h3>Pasta a la italiana</h3><p>Carbonara cremosa sin nata, ragù de cocción lenta, gnocchi gratinados: la otra mitad de nuestro nombre.</p></div>
+        </article>
+        <article class="exp__card" data-exp>
+          <img src="/img/fatias.jpg" alt="Amigos compartiendo una pizza en la mesa" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Grupos</span><h3>Para compartir</h3><p>Familia, amigos o la cuadrilla: pizzas al centro y sobremesa larga.</p></div>
+        </article>
+        <article class="exp__card" data-exp>
+          <img src="/img/tiramisu.jpg" alt="Porción de tiramisú" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Dulce final</span><h3>Postres de la casa</h3><p>Tiramisú, panna cotta y pizza de Nutella para cerrar la noche.</p></div>
+        </article>
+        <article class="exp__card" data-exp>
+          <img src="/img/margherita.jpg" alt="Pizza margherita recién horneada" loading="lazy" />
+          <div class="exp__body"><span class="exp__tag">Horno</span><h3>Recién salida del horno</h3><p>Borde dorado, mozzarella fundida y albahaca fresca.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section class="section menu" id="carta">
+      <div class="section__head">
+        <div>
+          <p class="kicker" data-reveal>Carta completa</p>
+          <h2 class="h2" data-split>Elige <em>la tuya</em></h2>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorías" data-tabs></div>
+      <div class="menu__grid" data-menu></div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final">
+      <div class="final__img" data-final-img><img src="/img/tabua.jpg" alt="" loading="lazy" /></div>
+      <div class="final__content">
+        <p class="kicker">En el casco antiguo de Llanes</p>
+        <h2 class="final__title" data-split>Recién salida del horno.<br /><em>Solo faltas tú.</em></h2>
+        <a class="btn btn--amber btn--lg magnetic" href="tel:+34695063050"><span>Reservar mesa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">ITALIANOS</div>
+    <div class="footer__info">
+      <div><small>Dirección</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Los+Italianos+Pasta+%26+Pizza+Llanes" target="_blank" rel="noopener">Plaza de la Constitución, 1<br />33500 Llanes, Asturias</a></div>
+      <div><small>Reservas</small><a href="tel:+34695063050">+34 695 06 30 50</a></div>
+      <div><small>Horario</small><span>Consúltanos por teléfono</span></div>
+      <div><small>Cómo llegar</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Los+Italianos+Pasta+%26+Pizza+Llanes" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div>
+    </div>
+    <div class="footer__row">
+      <span>© <span data-year></span> Los Italianos · Pasta &amp; Pizza</span>
+      <span>Cocina italiana en Llanes, Asturias</span>
+      <a href="tel:+34695063050">Llamar ahora ↗</a>
+    </div>
+  </footer>
+
+  <!-- Pedido -->
+  <div class="cart" data-cart aria-hidden="true">
+    <div class="cart__backdrop" data-cart-close></div>
+    <aside class="cart__panel" role="dialog" aria-modal="true" aria-label="Mi pedido">
+      <header class="cart__head"><h3>Tu pedido</h3><button class="icon-btn" data-cart-close aria-label="Cerrar pedido"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2"/></svg></button></header>
+      <ul class="cart__list" data-cart-list></ul>
+      <footer class="cart__foot">
+        <div class="cart__total"><span>Total estimado</span><b data-cart-total>0,00 €</b></div>
+        <a class="btn btn--amber btn--block" href="tel:+34695063050" data-cart-checkout>Llamar para pedir</a>
+        <small>Copiamos tu pedido para que lo tengas a mano al llamar.</small>
+      </footer>
+    </aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
