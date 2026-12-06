@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { CATEGORIAS, MAIS_PEDIDOS, LOJA, brl } from './data.js';
 import { createHero3D } from './hero3d.js';
 import MONTAGEM from './montagem.json';
+import { createPizzaBuild } from './pizzaBuild.js';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -338,9 +339,7 @@ if (finePointer && !reduced) {
 /* =========================================================
    Seção "processo": peças reais (queijo e manjericão) da foto
    ========================================================= */
-const piecesEl = $('[data-pieces]');
-piecesEl.innerHTML = MONTAGEM.pieces.map((p) =>
-  `<img src="/img/montagem/${p.f}.webp" alt="" loading="lazy" data-kind="${p.k}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%" />`).join('');
+// a montagem é desenhada num canvas único (ver pizzaBuild.js), criado em scrollAnimations
 
 /* =========================================================
    Divisão de texto por palavras (máscara)
@@ -456,73 +455,72 @@ function scrollAnimations() {
     // ===== montagem da pizza real (pin + scrub) =====
     const steps = $$('.step');
     const build = $('[data-build]');
-    const dough = $('[data-dough]');
-    const sauce = $('[data-sauce]');
-    const cheese = $$('[data-kind="queijo"]', piecesEl);
-    const basil = $$('[data-kind="manjericao"]', piecesEl);
+    const pizza = createPizzaBuild($('[data-build-canvas]'), MONTAGEM, { mobile });
+    const st = pizza.state;
+    const cheese = st.pieces.filter((p) => p.k === 'queijo');
+    const basil = st.pieces.filter((p) => p.k === 'manjericao');
     const rnd = gsap.utils.random;
     const shuffled = gsap.utils.shuffle([...cheese]);
     const Z = mobile ? 0.6 : 1;
 
     gsap.set(build, { rotationX: 0, rotationZ: 0, scale: 0.7 });
-    gsap.set(dough, { scale: 0.26, rotation: -160, force3D: true });
-    gsap.set(sauce, { clipPath: 'circle(0% at 50% 50%)', rotation: -140 });
-    gsap.set([...cheese, ...basil], { opacity: 0 });
-    cheese.forEach((el) => gsap.set(el, { z: rnd(260, 420) * Z, y: rnd(-60, -20), rotation: rnd(-50, 50), scale: 1.25 }));
-    basil.forEach((el) => gsap.set(el, { z: rnd(380, 520) * Z, y: rnd(-80, -30), x: rnd(-40, 40), rotation: rnd(-180, 180), scale: 1.3 }));
+    cheese.forEach((p) => Object.assign(p, { o: 0, z: rnd(0.46, 0.75) * Z, y: rnd(-0.1, -0.035), x: 0, r: rnd(-50, 50), s: 1.25, sy: 1 }));
+    basil.forEach((p) => Object.assign(p, { o: 0, z: rnd(0.68, 0.93) * Z, y: rnd(-0.14, -0.05), x: rnd(-0.07, 0.07), r: rnd(-180, 180), s: 1.3, sy: 1 }));
     gsap.set(steps, { opacity: 0, y: 30 });
-    gsap.set('[data-aperture]', { clipPath: 'circle(8% at 50% 50%)' });
+    gsap.set('[data-aperture]', { scale: 0.12, opacity: 0, force3D: true });
 
     const show = (i, at) => {
       if (i > 0) ptl.to(steps[i - 1], { opacity: 0, y: -30, duration: 0.35 }, at);
       ptl.to(steps[i], { opacity: 1, y: 0, duration: 0.45 }, at + 0.2);
     };
+    const meter = $('[data-meter]');
     const ptl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
+      onUpdate: pizza.invalidate,
       scrollTrigger: {
         trigger: '[data-process]', start: 'top top', end: () => '+=' + window.innerHeight * (mobile ? 4 : 4.6),
         pin: '.process__stage', scrub: mobile ? 0.35 : 0.8, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: (s) => gsap.set('[data-meter]', { scaleY: s.progress }),
+        onUpdate: (s) => { meter.style.transform = `scaleY(${s.progress})`; },
       },
     });
     ptl
-      .to('[data-aperture]', { clipPath: 'circle(140% at 50% 50%)', duration: 1 }, 0)
+      .to('[data-aperture]', { scale: 1, opacity: 1, duration: 1 }, 0)
       .to('.process__intro', { y: -40, opacity: 0.25, duration: 1 }, 0.4)
       .to('.process__orbit', { rotation: 120, duration: 9.5, ease: 'none' }, 0)
       .to(build, { scale: 1, rotationX: 52, rotationZ: -14, duration: 1.4 }, 0.2)
       // 1 — a bolinha de massa é aberta à mão
-      .to('[data-flour]', { opacity: 1, scale: 1.05, duration: 0.5, ease: 'power1.out' }, 0.9)
-      .to(dough, { scale: 0.55, rotation: -60, duration: 0.6, ease: 'power1.inOut' }, 1)
-      .to(dough, { scale: 1.04, rotation: 15, duration: 0.7, ease: 'power2.out' }, 1.6)
-      .to(dough, { scale: 1, rotation: 0, duration: 0.3, ease: 'power1.inOut' }, 2.3)
-      .to('[data-flour]', { opacity: 0.4, duration: 0.4 }, 2.3);
+      .to(st.flour, { a: 1, s: 1.05, duration: 0.5, ease: 'power1.out' }, 0.9)
+      .to(st.dough, { s: 0.55, r: -60, duration: 0.6, ease: 'power1.inOut' }, 1)
+      .to(st.dough, { s: 1.04, r: 15, duration: 0.7, ease: 'power2.out' }, 1.6)
+      .to(st.dough, { s: 1, r: 0, duration: 0.3, ease: 'power1.inOut' }, 2.3)
+      .to(st.flour, { a: 0.4, duration: 0.4 }, 2.3);
     show(0, 1.0);
     // 2 — molho em espiral, do centro para fora
-    ptl.to(sauce, { clipPath: 'circle(52% at 50% 50%)', rotation: 0, duration: 1.1, ease: 'power1.inOut' }, 2.7);
+    ptl.to(st.sauce, { c: 0.52, r: 0, duration: 1.1, ease: 'power1.inOut' }, 2.7);
     show(1, 2.6);
     // 3 — mozzarella caindo pedaço a pedaço
     shuffled.forEach((el, i) => {
       const t = 3.9 + i * 0.07;
-      ptl.to(el, { opacity: 1, duration: 0.15, ease: 'none' }, t)
-        .to(el, { z: 0, y: 0, rotation: 0, scale: 1, duration: 0.45, ease: 'power3.in' }, t)
-        .to(el, { scaleY: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, t + 0.45);
+      ptl.to(el, { o: 1, duration: 0.15, ease: 'none' }, t)
+        .to(el, { z: 0, y: 0, r: 0, s: 1, duration: 0.45, ease: 'power3.in' }, t)
+        .to(el, { sy: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, t + 0.45);
     });
     show(2, 3.8);
     // 4 — manjericão
     basil.forEach((el, i) => {
       const t = 5.4 + i * 0.12;
-      ptl.to(el, { opacity: 1, duration: 0.15, ease: 'none' }, t)
-        .to(el, { z: 0, y: 0, x: 0, rotation: 0, scale: 1, duration: 0.6, ease: 'power2.inOut' }, t);
+      ptl.to(el, { o: 1, duration: 0.15, ease: 'none' }, t)
+        .to(el, { z: 0, y: 0, x: 0, r: 0, s: 1, duration: 0.6, ease: 'power2.inOut' }, t);
     });
     show(3, 5.3);
     // 5 — forno: brilho, calor e a borda dourando (vira a foto real)
     ptl.to(build, { rotationX: 38, rotationZ: 6, scale: 1.03, duration: 1.1 }, 6.5)
       .to('[data-glow]', { opacity: 1, scale: 1.15, duration: 0.8 }, 6.6)
-      .to('[data-heat]', { opacity: 1, duration: 0.5 }, 6.7)
-      .to('[data-heat]', { scale: 1.06, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 6.8)
-      .to('[data-baked]', { opacity: 1, duration: 1, ease: 'power1.in' }, 7.0)
-      .to('[data-flour]', { opacity: 0, duration: 0.4 }, 7.0)
-      .to('[data-heat]', { opacity: 0, duration: 0.6 }, 7.9)
+      .to(st.heat, { a: 1, duration: 0.5 }, 6.7)
+      .to(st.heat, { s: 1.06, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 6.8)
+      .to(st.baked, { a: 1, duration: 1, ease: 'power1.in' }, 7.0)
+      .to(st.flour, { a: 0, duration: 0.4 }, 7.0)
+      .to(st.heat, { a: 0, duration: 0.6 }, 7.9)
       .to('[data-glow]', { opacity: 0.35, scale: 1, duration: 0.8 }, 8)
       .to(build, { rotationX: 0, rotationZ: 0, scale: 1, duration: 1 }, 8.1)
       .to('.process__intro', { opacity: 1, y: 0, duration: 0.6 }, 8.6)
@@ -557,7 +555,7 @@ function scrollAnimations() {
     gsap.fromTo('[data-final-img] img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from('.footer__big', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 95%' } });
 
-    return () => gsap.ticker.remove(marqueeTick);
+    return () => { gsap.ticker.remove(marqueeTick); pizza.destroy(); };
   });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {
